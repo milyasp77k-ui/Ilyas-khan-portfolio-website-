@@ -2,26 +2,167 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
 }
+
+/* ── Robot & Galaxy Animations ─────────────────────────────────── */
+@keyframes sway { 0%,100%{transform:translateX(0) rotate(0deg)} 25%{transform:translateX(-4px) rotate(-1deg)} 75%{transform:translateX(4px) rotate(1deg)} }
+@keyframes headTilt { 0%,100%{transform:rotate(0deg)} 25%{transform:rotate(-8deg)} 75%{transform:rotate(8deg)} }
+@keyframes leftArm { 0%,100%{transform:rotate(12deg)} 50%{transform:rotate(-8deg)} }
+@keyframes rightArm { 0%,100%{transform:rotate(-12deg)} 50%{transform:rotate(8deg)} }
+@keyframes leftLeg { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(5deg)} }
+@keyframes rightLeg { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-5deg)} }
+@keyframes floatRobot { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes glowPulse { 0%,100%{opacity:0.7} 50%{opacity:1} }
+@keyframes eyeGlow { 0%,100%{opacity:1} 45%{opacity:1} 50%{opacity:0.2} 55%{opacity:1} }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.robot-wrap { animation: floatRobot 4s ease-in-out infinite; }
+.robot-body-group { 
+  animation: sway 4s ease-in-out infinite; 
+  transform-origin: center bottom;
+  transform-box: fill-box;
+}
+.robot-head { 
+  animation: headTilt 5s ease-in-out infinite; 
+  transform-origin: center bottom;
+  transform-box: fill-box;
+}
+.arm-left { 
+  animation: leftArm 3s ease-in-out infinite; 
+  transform-origin: 50% 0%;
+  transform-box: fill-box;
+}
+.arm-right { 
+  animation: rightArm 3s ease-in-out infinite 0.2s; 
+  transform-origin: 50% 0%;
+  transform-box: fill-box;
+}
+.leg-left { 
+  animation: leftLeg 3s ease-in-out infinite; 
+  transform-origin: top center;
+  transform-box: fill-box;
+}
+.leg-right { 
+  animation: rightLeg 3s ease-in-out infinite 0.2s; 
+  transform-origin: top center;
+  transform-box: fill-box;
+}
+.glow-el { animation: glowPulse 2s ease-in-out infinite; }
+.eye-blink { animation: eyeGlow 4s ease-in-out infinite; }
+/* ── Custom Cursor Styles ── */
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  background: rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease-out, background 0.3s ease, border 0.3s ease, width 0.3s ease, height 0.3s ease;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+.cursor-dot {
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.cursor-follower.active {
+  width: 60px;
+  height: 60px;
+  background: rgba(139, 92, 246, 0.15);
+  border-color: rgba(139, 92, 246, 0.8);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+/* ── Starfield Animations ── */
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes star-drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(30px, 20px); }
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* ── Spider Cursor Animations ── */
+@keyframes scuttle-left {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-25deg); }
+}
+
+@keyframes scuttle-right {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(25deg); }
+}
+
+.spider-leg-left {
+  transform-origin: right center;
+}
+
+.is-moving .spider-leg-left {
+  animation: scuttle-left 0.1s ease-in-out infinite;
+}
+
+.spider-leg-right {
+  transform-origin: left center;
+}
+
+.is-moving .spider-leg-right {
+  animation: scuttle-right 0.1s ease-in-out infinite;
+}
+
+.cursor-spider {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.8));
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cursor-spider.active {
+  transform: scale(1.4) rotate(45deg);
+}
+
+/* ── Chat Widget Animations ── */
+@keyframes pulse-chat-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 125, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(76, 175, 125, 0); }
+}
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.chat-pulse-dot {
+  animation: pulse-chat-dot 2.5s infinite;
+}
+
+.typing-dot {
+  animation: typing-bounce 1.2s infinite;
+}
+
